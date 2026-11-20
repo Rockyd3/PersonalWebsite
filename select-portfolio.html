@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- saved from url=(0035)https://andybynoma.vercel.app/about -->
+<html lang="en" style="">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <link rel="stylesheet" href="./CSS/about_style.css" data-precedence="next">
+    <title>Select Portofolio - Rocky Daehler</title>
+    <meta name="description" content="Rocky Daehler's Personal Website.">
+</head>
+
+<body><!--$--><!--/$-->
+    <main class="about-page">
+        <header class="about-topbar">
+            <a class="wordmark"><span>ROCKY</span><span>DAEHLER</span></a>
+            <p>Select Portfolio</p>
+            <a href="./portfolio.html">To Portfolio</a>
+        </header>
+        <section class="display-background" >
+            <figure><img id="display-bg" src="./Images/glube.png" alt="Gallery"></figure>
+        </section> 
+        <div class="project-info">
+            <h1 id="project-title" class="project-title">GLUBE</h1>
+            <p id="project-role" class="project-role">Solo Developer</p>
+        </div>
+        <nav class="work-nav" aria-label="Selected projects">
+            <button onclick="changeProject(0)" 
+                id="glube-btn" class="active"><b>Glube</b></button>
+            <button onclick="changeProject(1)" 
+                id="packing-boxes-btn" class=""><b>Packing Boxes</b></button>
+            <button onclick="changeProject(2)" 
+                id="triplight-btn" class=""><b>Triplight</b></button>
+            <button onclick="changeProject(3)" 
+                id="capt-johnny-btn" class=""><b>Capt. Johnny</b></button>
+            <button onclick="changeProject(4)" 
+                id="round-table-btn" class=""><b>Round Table</b></button>
+            <button onclick="changeProject(5)" 
+                id="writing-btn" class=""><b>Basketball Promo</b></button>
+        </nav>
+        <section class="about-project">
+            <div id="project-description" class="project-description">
+                <p id="pdescr1"> Glube is a sliding block puzzle game where the blocks can stick together.
+                </p>
+                <p id="pdescr2"> You play as glube, sliding around a pixelart world and trying to collect a start and get
+                    to the flag across 11 different levels. Be careful where you move, because crates will stick
+                    to you, permanently changing where you're able to get to, forcing you to think ahead and plan
+                    out what you want to do.
+                </p>
+                <small id="psmall">Developed using Unity and Krita</small>
+            </div>
+            <div id="project-quote" class="project-quote">
+                <p id="pquote">"You <em>need</em> to make a full version of this!"</p>
+                <small id="pquotesmall">playtester</small>
+            </div>
+            <div class="project-links">
+                <a id="project-link-btn" href="#">Play Now!</a>
+            </div>
+        </section>
+        <footer class="about-footer">
+            <p>Rocky Daehler's Personal Website</p>
+            <p>Biography / About</p>
+            <a href="./portfolio.html">To Portfolio</a>
+        </footer>
+    </main>
+</body>
+<script>
+    const Project_Data = class {
+        constructor(title, role, imageSrc, buttonId, description1, description2, small_text, quote, quote_source, link, link_text) {
+            this.title = title;
+            this.role = role;
+            this.imageSrc = imageSrc;
+            this.buttonId = buttonId;
+            this.description1 = description1;
+            this.description2 = description2;
+            this.small_text = small_text;
+            this.quote = quote;
+            this.quote_source = quote_source;   
+            this.link = link;
+            this.link_text = link_text;
+        }
+    };
+
+    function changeProject(idx) {
+        const projectData = [
+            new Project_Data("GLUBE", "Solo Developer", 
+                            "./Images/glube.png", "glube-btn",
+                            "Glube is a sliding block puzzle game where the blocks can stick together.",
+                            "You play as glube, sliding around a pixelart world and trying to collect a star and get to the flag across 11 different levels. Be careful where you move, because crates will stick to you, permanently changing where you're able to get to, forcing you to think ahead and plan out what you want to do.",
+                            "Developed using Unity and Krita",
+                            '"You <em>need</em> to make a full version of this!"',
+                            "playtester",
+                            "https://justarock.itch.io/glube",
+                            "Play Now!"),
+
+            new Project_Data("Packing Boxes", "Producer", 
+                            "./Images/film.jpg", "packing-boxes-btn",
+                            "After losing her husband, a grieving woman begins to see his clothes come to life-guiding her through a journey of healing as she prepares for the birth of their child.",
+                            "Two young graduate students get engaged shortly before moving into their first home. They spend the first years of marriage working through career aspirations and fertility issues. After five years of trying, the woman finally becomes pregnant, but before she can share the news, the man is killed in a tragic bike accident. Grief stricken, the woman begins to see her late-husband's clothes come to life. As her due date grows closer, the wardrobe brings her closer to family and new job opportunities. The woman ultimately decides to sell the home and begin anew after the birth of their daughter.",
+                            "Directed by Victor Font & Bekah Douglas",
+                            '"There was an accident earlier today. Unfortunatley ma\'am, your husband..."',
+                            "Police Officer",
+                            "https://www.imdb.com/title/tt36470664/?ref_=ttfc_ov_bk",
+                            "View on IMDB"),
+
+
+            new Project_Data("Triplight", "Game Designer / Sound Engineer", 
+                            "./Images/triplight.png", "triplight-btn",
+                            "Triplight is a sokoban-style puzzle game about reflecting and avoid different colored lasers.",
+                            "Push around lasers, laser receptors, mirrors, and a variety of other objects to get the laser to the corresponding receptor. Player through a variety of levels with dozens of mechanics including color splitting, semi-reflective mirrors, conveyor belts, and portals.",
+                            "Directed by Roger Wang / Produced by Gamebuilders Studio",
+                            'The most professional and polished game made by GameBuilders Studio',
+                            "",
+                            "https://rogerw.itch.io/triplight",
+                            "Play Now!"),
+
+            new Project_Data("Capt. Johnny", "Writer / Asst. Stage Manager", 
+                            "./Images/image5.jpg", "capt-johnny-btn",
+                            "Captain Johnny is a comedy song written and performed for the Second City Writing 6 show in  October of 2026",
+                            "The song follows a town's contentious relationship with local legend Captin Johnny, who may have caused more harm than good. The cast does a wonderful song and dance as a traveler just passing by is shocked by the horrors they sing about.",
+                            "Directed by Brian Morrow",
+                            '"Strong, Smart, and Brave. Hey!"',
+                            "The Townspeople",
+                            "#",
+                            "Recording Pending"
+                        ),
+
+            new Project_Data("Round Table", "Writer / Actor", 
+                            "./Images/Round_Table.png", "round-table-btn",
+                            "Round Table is a sketch about King arthur's mission to bring together the finest knights in the land... and those knight's obsession with one of his tables.",
+                            "This sketch combines long speeches, physical comedy, and excellent timing to create a wonderfully hilarious scnenario that's enjoyed by people of all ages.",
+                            "Directed by Lisa Bany",
+                            '"The best use of a prop <em>I have ever seen</em>."',
+                            "Amanda Murphy, music director at Second City",
+                            "#",
+                            "Recording Pending"
+                        ),
+
+            new Project_Data("Basketball Promo", "Writer / Videographer / Editor", 
+                            "./Images/bball_promo.png", "writing-btn",
+                            "An oft-forgotten rule in the UIUC bylaws state that the basketball team can replaced if another team of existing player can beat them in a game. Potted Meat will rise to the challenge.",
+                            "This sketch follows the Potted Meat Sketch Comedy team as they take on the official, D1 UIUC basketball team. It doesn't go quite as well as they had hoped it would.",
+                            "Made for Potted Meat Sketch Comedy",
+                            "Our biggest issue is we don't know anything about Basketball",
+                            "Coach Sam",
+                            "https://youtu.be/qkCrnX87S-E",
+                            "Watch Now!")
+        ];
+
+        changeImage(projectData[idx].imageSrc, 'display-bg', projectData[idx].buttonId);
+        
+        document.getElementById('project-title').textContent = projectData[idx].title;
+        document.getElementById('project-role').textContent = projectData[idx].role;
+
+        document.getElementById('pdescr1').textContent = projectData[idx].description1;
+        document.getElementById('pdescr2').textContent = projectData[idx].description2;
+        document.getElementById('psmall').textContent = projectData[idx].small_text;
+
+        document.getElementById('pquote').innerHTML = projectData[idx].quote;
+        document.getElementById('pquotesmall').textContent = projectData[idx].quote_source;
+
+        document.getElementById('project-link-btn').textContent = projectData[idx].link_text;
+        document.getElementById('project-link-btn').href = projectData[idx].link;
+    }
+
+    function changeImage(newImageSrc, imageId, buttonId) {
+        // Find the specific image element using the passed ID variable
+        const img = document.getElementById(imageId);
+        const btn = document.getElementById(buttonId);
+        
+        // Safety check: ensure the element actually exists on the page
+        if (img) {
+            img.src = newImageSrc;
+        } else {
+            console.error("Could not find an image element with ID: " + imageId);
+        }
+
+        if(btn) {
+            // Remove 'active' class from all buttons
+            const buttons = document.querySelectorAll('.work-nav button');
+            buttons.forEach(button => button.classList.remove('active'));
+
+            // Add 'active' class to the clicked button
+            btn.classList.add('active');
+        } else {
+            console.error("Could not find a button element with ID: " + buttonId);
+        }
+    }
+</script>
+</html>

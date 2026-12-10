@@ -5,16 +5,18 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <link rel="stylesheet" href="./CSS/about_style.css" data-precedence="next">
+    <link rel="stylesheet" href="./CSS/global.css" data-precedence="next">
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
     <title>Select Portofolio - Rocky Daehler</title>
     <meta name="description" content="Rocky Daehler's Personal Website.">
 </head>
 
-<body><!--$--><!--/$-->
+<body onload="changeProject(0)"><!--$--><!--/$-->
     <main class="about-page">
-        <header class="about-topbar">
-            <a class="wordmark"><span>ROCKY</span><span>DAEHLER</span></a>
+        <header class="topbar">
+            <a class="wordmark" href="./about.html"><span>ROCKY</span><span>DAEHLER</span></a>
             <p>Select Portfolio</p>
-            <a href="./portfolio.html">To Portfolio</a>
+            <a href="./index.html">See What I'm Doing Now</a>
         </header>
         <section class="display-background" >
             <figure><img id="display-bg" src="./Images/glube.png" alt="Gallery"></figure>
@@ -31,7 +33,7 @@
             <button onclick="changeProject(2)" 
                 id="triplight-btn" class=""><b>Triplight</b></button>
             <button onclick="changeProject(3)" 
-                id="capt-johnny-btn" class=""><b>Capt. Johnny</b></button>
+                id="four-knives-btn" class=""><b>Four Knives</b></button>
             <button onclick="changeProject(4)" 
                 id="round-table-btn" class=""><b>Round Table</b></button>
             <button onclick="changeProject(5)" 
@@ -39,40 +41,34 @@
         </nav>
         <section class="about-project">
             <div id="project-description" class="project-description">
-                <p id="pdescr1"> Glube is a sliding block puzzle game where the blocks can stick together.
+                <p id="pdescr"> -
                 </p>
-                <p id="pdescr2"> You play as glube, sliding around a pixelart world and trying to collect a start and get
-                    to the flag across 11 different levels. Be careful where you move, because crates will stick
-                    to you, permanently changing where you're able to get to, forcing you to think ahead and plan
-                    out what you want to do.
-                </p>
-                <small id="psmall">Developed using Unity and Krita</small>
+                <small id="pspecs">-</small>
             </div>
             <div id="project-quote" class="project-quote">
-                <p id="pquote">"You <em>need</em> to make a full version of this!"</p>
-                <small id="pquotesmall">playtester</small>
+                <p id="pquote">"-"</p>
+                <small id="pquoteattribution">-</small>
             </div>
             <div class="project-links">
-                <a id="project-link-btn" href="#">Play Now!</a>
+                <a id="project-link-btn" href="#">-</a>
             </div>
         </section>
-        <footer class="about-footer">
+        <footer class="footer">
             <p>Rocky Daehler's Personal Website</p>
-            <p>Biography / About</p>
-            <a href="./portfolio.html">To Portfolio</a>
+            <p>Select Portfolio</p>
+            <a href="./index.html">See What I'm Doing Now</a>
         </footer>
     </main>
 </body>
 <script>
     const Project_Data = class {
-        constructor(title, role, imageSrc, buttonId, description1, description2, small_text, quote, quote_source, link, link_text) {
+        constructor(title, role, imageSrc, buttonId, description1, technical_details, quote, quote_source, link, link_text) {
             this.title = title;
             this.role = role;
             this.imageSrc = imageSrc;
             this.buttonId = buttonId;
-            this.description1 = description1;
-            this.description2 = description2;
-            this.small_text = small_text;
+            this.description = description1;
+            this.technical_details = technical_details;
             this.quote = quote;
             this.quote_source = quote_source;   
             this.link = link;
@@ -84,8 +80,10 @@
         const projectData = [
             new Project_Data("GLUBE", "Solo Developer", 
                             "./Images/glube.png", "glube-btn",
-                            "Glube is a sliding block puzzle game where the blocks can stick together.",
-                            "You play as glube, sliding around a pixelart world and trying to collect a star and get to the flag across 11 different levels. Be careful where you move, because crates will stick to you, permanently changing where you're able to get to, forcing you to think ahead and plan out what you want to do.",
+                            "Glube is a sliding block puzzle game where the blocks can stick together.<p>You play as glube," +
+                            " sliding around a pixelart world and trying to collect a star and get to the flag across 11 different levels." +
+                            " Be careful where you move, because crates will stick to you, permanently changing where you're able to get to," + 
+                            " forcing you to think ahead and plan out what you want to do.",
                             "Developed using Unity and Krita",
                             '"You <em>need</em> to make a full version of this!"',
                             "playtester",
@@ -94,10 +92,16 @@
 
             new Project_Data("Packing Boxes", "Producer", 
                             "./Images/film.jpg", "packing-boxes-btn",
-                            "After losing her husband, a grieving woman begins to see his clothes come to life-guiding her through a journey of healing as she prepares for the birth of their child.",
-                            "Two young graduate students get engaged shortly before moving into their first home. They spend the first years of marriage working through career aspirations and fertility issues. After five years of trying, the woman finally becomes pregnant, but before she can share the news, the man is killed in a tragic bike accident. Grief stricken, the woman begins to see her late-husband's clothes come to life. As her due date grows closer, the wardrobe brings her closer to family and new job opportunities. The woman ultimately decides to sell the home and begin anew after the birth of their daughter.",
+                            "After losing her husband, a grieving woman begins to see his clothes come to life-guiding her through a journey"+
+                            " of healing as she prepares for the birth of their child.<p>"+
+                            "Two young graduate students get engaged shortly before moving into their first home. They spend the first years"+
+                            " of marriage working through career aspirations and fertility issues. After five years of trying, the woman finally"+
+                            " becomes pregnant, but before she can share the news, the man is killed in a tragic bike accident. Grief stricken,"+
+                            " the woman begins to see her late-husband's clothes come to life. As her due date grows closer, the wardrobe brings"+
+                            " her closer to family and new job opportunities. The woman ultimately decides to sell the home and begin anew after"+
+                            " the birth of their daughter.",
                             "Directed by Victor Font & Bekah Douglas",
-                            '"There was an accident earlier today. Unfortunatley ma\'am, your husband..."',
+                            'There was an accident earlier today. Unfortunatley ma\'am, your husband...',
                             "Police Officer",
                             "https://www.imdb.com/title/tt36470664/?ref_=ttfc_ov_bk",
                             "View on IMDB"),
@@ -105,40 +109,48 @@
 
             new Project_Data("Triplight", "Game Designer / Sound Engineer", 
                             "./Images/triplight.png", "triplight-btn",
-                            "Triplight is a sokoban-style puzzle game about reflecting and avoid different colored lasers.",
-                            "Push around lasers, laser receptors, mirrors, and a variety of other objects to get the laser to the corresponding receptor. Player through a variety of levels with dozens of mechanics including color splitting, semi-reflective mirrors, conveyor belts, and portals.",
+                            "Triplight is a sokoban-style puzzle game about reflecting and avoid different colored lasers."+
+                            "<p>Push around lasers, laser receptors, mirrors, and a variety of other objects to get the lase"+
+                            " to the corresponding receptor. Player through a variety of levels with dozens of mechanics including"+
+                            " color splitting, semi-reflective mirrors, conveyor belts, and portals.",
                             "Directed by Roger Wang / Produced by Gamebuilders Studio",
-                            'The most professional and polished game made by GameBuilders Studio',
+                            'The most professional GameBuilders Studio game',
                             "",
                             "https://rogerw.itch.io/triplight",
                             "Play Now!"),
 
-            new Project_Data("Capt. Johnny", "Writer / Asst. Stage Manager", 
-                            "./Images/image5.jpg", "capt-johnny-btn",
-                            "Captain Johnny is a comedy song written and performed for the Second City Writing 6 show in  October of 2026",
-                            "The song follows a town's contentious relationship with local legend Captin Johnny, who may have caused more harm than good. The cast does a wonderful song and dance as a traveler just passing by is shocked by the horrors they sing about.",
+            new Project_Data("Four Knives", "Writer / Asst. Stage Manager", 
+                            "./Images/four_knives.png", "four-knives-btn",
+                            "Four Knives is a comedy sketch written and performed for the Second City Writing 6 show <em>The Good The Bad and the"+
+                            " Not Great But Like Probably Okay</em> in  October of 2026" +
+                            "<p>The sketch follows a bank robbery where one of the robbers is shocked to learn about just how many knives"+
+                            " everyone else has on them.",
                             "Directed by Brian Morrow",
-                            '"Strong, Smart, and Brave. Hey!"',
-                            "The Townspeople",
-                            "#",
-                            "Recording Pending"
+                            '"The <em>best</em> sketch of the show"',
+                            "Simeon, fellow writer",
+                            "https://youtu.be/fwBD0MDJ0Js",
+                            "Watch Now!"
                         ),
 
             new Project_Data("Round Table", "Writer / Actor", 
                             "./Images/Round_Table.png", "round-table-btn",
-                            "Round Table is a sketch about King arthur's mission to bring together the finest knights in the land... and those knight's obsession with one of his tables.",
-                            "This sketch combines long speeches, physical comedy, and excellent timing to create a wonderfully hilarious scnenario that's enjoyed by people of all ages.",
+                            "Round Table is a sketch about King arthur's mission to bring together the finest knights in the land..."+
+                            " and those knight's obsession with one of his tables."+
+                            "<p>This sketch combines long speeches, physical comedy, and excellent timing to create a wonderfully"+
+                            " hilarious scnenario that's enjoyed by people of all ages.",
                             "Directed by Lisa Bany",
                             '"The best use of a prop <em>I have ever seen</em>."',
                             "Amanda Murphy, music director at Second City",
-                            "#",
-                            "Recording Pending"
+                            "https://youtu.be/6N5X0kcCj60",
+                            "Watch Now!"
                         ),
 
             new Project_Data("Basketball Promo", "Writer / Videographer / Editor", 
                             "./Images/bball_promo.png", "writing-btn",
-                            "An oft-forgotten rule in the UIUC bylaws state that the basketball team can replaced if another team of existing player can beat them in a game. Potted Meat will rise to the challenge.",
-                            "This sketch follows the Potted Meat Sketch Comedy team as they take on the official, D1 UIUC basketball team. It doesn't go quite as well as they had hoped it would.",
+                            "An oft-forgotten rule in the UIUC bylaws state that the basketball team can replaced if another team"+
+                            " of existing player can beat them in a game. Potted Meat will rise to the challenge."+
+                            "<p>This sketch follows the Potted Meat Sketch Comedy team as they take on the official, D1 UIUC"+
+                            " basketball team. It doesn't go quite as well as they had hoped it would.",
                             "Made for Potted Meat Sketch Comedy",
                             "Our biggest issue is we don't know anything about Basketball",
                             "Coach Sam",
@@ -151,12 +163,11 @@
         document.getElementById('project-title').textContent = projectData[idx].title;
         document.getElementById('project-role').textContent = projectData[idx].role;
 
-        document.getElementById('pdescr1').textContent = projectData[idx].description1;
-        document.getElementById('pdescr2').textContent = projectData[idx].description2;
-        document.getElementById('psmall').textContent = projectData[idx].small_text;
+        document.getElementById('pdescr').innerHTML = projectData[idx].description;
+        document.getElementById('pspecs').textContent = projectData[idx].technical_details;
 
         document.getElementById('pquote').innerHTML = projectData[idx].quote;
-        document.getElementById('pquotesmall').textContent = projectData[idx].quote_source;
+        document.getElementById('pquoteattribution').textContent = projectData[idx].quote_source;
 
         document.getElementById('project-link-btn').textContent = projectData[idx].link_text;
         document.getElementById('project-link-btn').href = projectData[idx].link;

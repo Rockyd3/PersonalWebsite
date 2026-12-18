@@ -9,10 +9,10 @@
 .current-highlight-image {
     position: relative;
     width: 100%;
-    height: 85vh;
     overflow: hidden;
     margin: 0;
     padding: 0;
+    display: flex;
 }
 
 .current-highlight-image img {
